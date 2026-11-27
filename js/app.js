@@ -449,11 +449,11 @@
     heroEl.classList.remove("is-flipped");
     heroEl.classList.add("is-idle");
     document.querySelectorAll(".hotspot").forEach(h => h.classList.remove("is-active"));
-    placeHero();
 
     guideStep = 0;
     const g = $("#guide");
     g.hidden = false;
+    placeHero();
     renderGuide();
   }
   function renderGuide() {
@@ -554,7 +554,7 @@
     },
 
     atolye() {
-      const cats = ["all", "game", "tool", "mod"];
+      const cats = ["all", "robotics", "game", "tool", "mod"];
       const list = D.projects.filter(p => state.filter === "all" || p.category === state.filter);
       return `
         <div class="chips" role="group">

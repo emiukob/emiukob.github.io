@@ -100,8 +100,43 @@ window.PORTFOLIO = {
   },
 
   /* ---------- 🔨 ATÖLYE ---------- */
-  // category: "tool" | "game" | "mod"
+  // category: "robotics" | "tool" | "game" | "mod"
   projects: [
+    {
+      name: "Adaptive Formation Control · Swarm Robots",
+      icon: "🤖",
+      image: "assets/ieee_adaptive_formation.png",
+      category: "robotics",
+      released: true,
+      color: "#4fd8ff",
+      desc: {
+        tr: "4 özel ESP32 robotlu lider-takipçi sürü (IEEE ICHORA 2026 birinci yazar). Karar mantığı ağacı, üçgen–çizgi formasyon geçişi, bulanık mantıklı hız kontrolü, AprilTag konumlama, Kalman filtresi ve ESP-NOW haberleşmesi geliştirildi.",
+        en: "Leader-follower swarm with 4 custom ESP32 robots (IEEE ICHORA 2026 first author). Built decision-tree logic, triangle-to-line formation switching, fuzzy-logic velocity control, AprilTag localization, Kalman filtering, and ESP-NOW communication."
+      },
+      tags: ["Python", "ESP32", "Fuzzy Logic", "AprilTag", "Kalman Filter", "ESP-NOW"],
+      links: {
+        github: "https://github.com/emiukob/Adaptive-Formation",
+        youtube: "https://youtu.be/iFn0FmXGxuo",
+        ieee: "https://ieeexplore.ieee.org/document/11537161"
+      }
+    },
+    {
+      name: "MARL Swarm Navigation",
+      icon: "🧠",
+      image: "assets/1780926969026.jfif",
+      category: "robotics",
+      released: true,
+      color: "#7cc4ff",
+      desc: {
+        tr: "Robotların haberleşmeden, ortak bir politikayla engellerden kaçarak hedefe ulaştığı PPO tabanlı çok ajanlı pekiştirmeli öğrenme (MARL) sürü navigasyonu; simülasyon ortamı, ödül fonksiyonu, yazılım, testler ve analiz geliştirildi.",
+        en: "PPO-based Multi-Agent Reinforcement Learning (MARL) swarm navigation where robots reach targets while avoiding obstacles under a shared policy without inter-agent communication; built simulation environment, reward shaping, software, testing, and analysis."
+      },
+      tags: ["PPO", "MARL", "Python", "Swarm Robotics", "RL"],
+      links: {
+        youtube: "https://youtu.be/MgqVK3rbWuk",
+        ieee: "https://ieeexplore.ieee.org/document/11537199"
+      }
+    },
     {
       name: "Build Hunt",
       icon: "🏗️",
