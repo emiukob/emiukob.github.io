@@ -365,6 +365,32 @@ window.PORTFOLIO = {
     bio: {
       tr: "Selam, ben Emir Bekar! Mekatronik Mühendisiyim; robotik, yapay zekâ ve yazılım geliştirmeye tutkuyla bağlı bir mühendis ve Emiukob olarak 12.000+ kişilik YouTube topluluğuna içerik üreten bir geliştiriciyim. IEEE'de yayımlanan Çoklu Ajan Pekiştirmeli Öğrenme (MARL) ve Sürü Robotik araştırmalarımın yanı sıra; Unity 6 ile simülasyon ve mobil oyunlar, Python/Node.js ile ağ ve telemetri araçları, Java ile popüler Minecraft modları geliştiriyorum. Mühendislik prensiplerini ve yaratıcı fikirleri çalışan ürünlere dönüştürmeyi seviyorum.",
       en: "Hi, I'm Emir Bekar! I'm a Mechatronics Engineer passionate about robotics, AI, and software development, as well as an indie developer and content creator behind the 12,000+ subscriber YouTube channel Emiukob. Alongside published academic research on Multi-Agent Reinforcement Learning (MARL) and Swarm Robotics in IEEE Xplore; I develop physics simulations and mobile games in Unity 6, high-performance networking & telemetry tools in Python/Node.js, and popular Minecraft mods in Java. I love transforming engineering principles and creative ideas into polished, functional software."
-    }
+    },
+    skills: [
+      {
+        icon: "🤖",
+        color: "#4fd8ff",
+        label: { tr: "Robotik & Kontrol", en: "Robotics & Control" },
+        items: ["FANUC RoboGuide", "RoboDK", "Webots", "ESP32 / ESP-NOW", "OpenCV / AprilTag", "Fuzzy Logic", "Kalman Filter", "PPO / MARL", "MATLAB / ANSYS"]
+      },
+      {
+        icon: "⚙️",
+        color: "#9cff7a",
+        label: { tr: "Otomasyon & CAD", en: "Automation & CAD" },
+        items: ["Siemens TIA Portal", "PLC", "WinCC HMI", "SCADA", "Factory I/O", "Autodesk Inventor", "AutoCAD", "Revit"]
+      },
+      {
+        icon: "💻",
+        color: "#ffd76a",
+        label: { tr: "Yazılım & Gömülü", en: "Software & Embedded" },
+        items: ["Python", "C / C++", "C#", "Java (Fabric / GeckoLib)", "Dart / Flutter", "FastAPI", "Git"]
+      },
+      {
+        icon: "🎮",
+        color: "#ff6b8b",
+        label: { tr: "Oyun & Simülasyon", en: "Game & Simulation" },
+        items: ["Unity 6", "Blender", "URP / Shaders", "UDP Telemetry", "Pixel Art"]
+      }
+    ]
   }
 };

@@ -634,11 +634,22 @@
         ["assets/icons/youtube.svg", "YouTube", l.youtube, "#ff0000"],
         ["assets/icons/curseforge.svg?v=2", "CurseForge", l.curseforge, "#f16436"]
       ].filter(c => c[2]);
+      const inv = (a.skills || []).map((g, i) => `
+        <div class="inv-box" style="--c:${g.color};animation-delay:${i * 55}ms">
+          <div class="inv-box__head">
+            <span class="inv-box__ico" aria-hidden="true">${g.icon}</span>
+            <span class="inv-box__title">${esc(L(g.label))}</span>
+          </div>
+          <div class="inv-slots">
+            ${g.items.map(item => `<span class="inv-slot">${esc(item)}</span>`).join("")}
+          </div>
+        </div>`).join("");
       return `
         <div class="bio">
           <canvas id="bio-hero" width="12" height="16" aria-hidden="true"></canvas>
           <p>${esc(L(a.bio))}</p>
         </div>
+        ${inv ? `<h3>${t("skillsTitle")}</h3><div class="inv-grid">${inv}</div>` : ""}
         <h3>${t("contact")}</h3>
         <ul class="contact-list">
           ${contacts.map(([icUrl, n, u, color]) => `
