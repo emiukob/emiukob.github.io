@@ -158,7 +158,7 @@ window.PORTFOLIO = {
       icon: "🧩",
       image: "assets/match3dlogo.png",
       category: "game",
-      launchingSoon: true,
+      wip: true,
       color: "#ff6b8b",
       desc: {
         tr: "Unity 6 ve Blender ile geliştirilen; sıfır GC bellek yönetimi, 3D fizik eşleşmesi ve meta-game (Daily Rewards, Lucky Spin, Store) döngülerine sahip hibrit-casual mobil oyunu.",
