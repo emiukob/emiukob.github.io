@@ -181,6 +181,76 @@ window.PORTFOLIO = {
       },
       tags: ["Java", "Minecraft", "3D Hologram", "Modding"],
       links: { curseforge: "https://www.curseforge.com/minecraft/mc-mods/hologram-block" }
+    },
+    {
+      name: "Transformer Vehicles",
+      icon: "🚗",
+      image: "assets/transformervehicleslogo.png",
+      category: "mod",
+      released: true,
+      color: "#ff8a2a",
+      desc: {
+        tr: "Araba, tekne ve uçak arasında mekanik dönüşüm animasyonlarıyla şekil değiştiren tek bir araç ekleyen GeckoLib tabanlı Fabric Minecraft modu.",
+        en: "A GeckoLib-powered Fabric Minecraft mod adding one vehicle that transforms between a car, a boat and a flyer with full mechanical transformation animations."
+      },
+      tags: ["Java", "Fabric", "GeckoLib", "Vehicles"],
+      links: { curseforge: "https://www.curseforge.com/minecraft/mc-mods/transformer-vehicles-by-emiukob" }
+    },
+    {
+      name: "AC-130 Gunship",
+      icon: "🛩️",
+      image: "assets/ac130modlogo.png",
+      category: "mod",
+      released: true,
+      color: "#63a4ff",
+      desc: {
+        tr: "Taktik telsizle yörüngedeki AC-130 gunship uçağını çağırıp termal (FLIR) kamera üzerinden havadan ateş desteği sağlamanızı sağlayan Minecraft modu.",
+        en: "A Minecraft mod that lets you call in an orbiting AC-130 gunship with a tactical radio and rain fire from above through a thermal (FLIR) camera."
+      },
+      tags: ["Java", "Minecraft", "FLIR", "Modding"],
+      links: { curseforge: "https://www.curseforge.com/minecraft/mc-mods/ac-130-gunship" }
+    },
+    {
+      name: "Instant Camera",
+      icon: "📷",
+      image: "assets/instantcameralogo.png",
+      category: "mod",
+      released: true,
+      color: "#f5c542",
+      desc: {
+        tr: "Minecraft dünyanızda anlık gerçek fotoğraflar çekip ölümsüzleştirmenizi sağlayan şipşak kamera modu.",
+        en: "A Minecraft mod that lets you capture real in-game photos of your world with an instant camera."
+      },
+      tags: ["Java", "Minecraft", "Camera", "Modding"],
+      links: { curseforge: "https://www.curseforge.com/minecraft/mc-mods/instant-camera" }
+    },
+    {
+      name: "Chicken Gun",
+      icon: "🐔",
+      image: "assets/chickengunlogo.png",
+      category: "mod",
+      released: true,
+      color: "#ff7b54",
+      desc: {
+        tr: "Gerçek bir tavuğu elinize alıp yumurta fırlatan bir silaha dönüştüren, tohumla yeniden doldurup istediğinizde geri bırakabildiğiniz eğlenceli Minecraft modu.",
+        en: "A fun Minecraft mod where you pick up a real chicken and use it as an egg-firing gun—feed it seeds to reload and release it whenever you like."
+      },
+      tags: ["Java", "Minecraft", "Weapons", "Modding"],
+      links: { curseforge: "https://www.curseforge.com/minecraft/mc-mods/chicken-gun" }
+    },
+    {
+      name: "Water Gun",
+      icon: "🔫",
+      image: "assets/watergunlogo.png",
+      category: "mod",
+      released: true,
+      color: "#38bdf8",
+      desc: {
+        tr: "Doldurulabilir 3D su tabancası ekleyen; yangın söndürme, lavı obsidyene çevirme, betonu sertleştirme ve ekinleri sulama özelliklerine sahip Minecraft modu.",
+        en: "A refillable 3D water gun Minecraft mod spraying an arcing stream that puts out fires, turns lava into obsidian, hardens concrete, and waters crops."
+      },
+      tags: ["Java", "Minecraft", "3D Item", "Modding"],
+      links: { curseforge: "https://www.curseforge.com/minecraft/mc-mods/water-gun-by-emiukob" }
     }
   ],
 
