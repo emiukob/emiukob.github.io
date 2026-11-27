@@ -546,8 +546,6 @@
           </div>
         </div>
         <p>${esc(L(y.tagline))}</p>
-        <h3>${t("formats")}</h3>
-        <div class="formats">${y.formats.map(f => `<div class="format"><span aria-hidden="true">${f.icon}</span>${esc(L(f))}</div>`).join("")}</div>
         ${videos ? `<h3>${t("latestVideos")}</h3><div class="cards">${videos}</div>` : ""}
         <div class="btn-row" style="margin-top:22px;gap:14px">
           ${linkBtn(l.youtube, "▶ " + t("visitChannel"), "pbtn--lg pbtn--youtube")}

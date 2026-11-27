@@ -66,12 +66,6 @@ window.PORTFOLIO = {
       tr: "Kendi dünyamı inşa edip toplulukla birlikte keşfediyorum.",
       en: "Building my own worlds and exploring them with the community."
     },
-    formats: [
-      { icon: "🧪", tr: "Simülasyonlar", en: "Simulations" },
-      { icon: "🌙", tr: "Uyku Videoları", en: "Sleep Videos" },
-      { icon: "🎮", tr: "İnteraktif Oyunlar", en: "Interactive Games" },
-      { icon: "🧩", tr: "Mod Geliştirme", en: "Mod Development" }
-    ],
     // İstersen son videolarını ekle: { id: "YOUTUBE_VIDEO_ID", title: {tr, en} }
     // id verilirse kapak görseli otomatik çekilir.
     videos: [
@@ -81,6 +75,24 @@ window.PORTFOLIO = {
         title: {
           tr: "Little Boy",
           en: "Little Boy"
+        },
+        tag: "⚡ Shorts"
+      },
+      {
+        id: "OcehEM7JuSM",
+        isShort: true,
+        title: {
+          tr: "The Golem Every Village Needs",
+          en: "The Golem Every Village Needs"
+        },
+        tag: "⚡ Shorts"
+      },
+      {
+        id: "D9VGctjSDfM",
+        isShort: true,
+        title: {
+          tr: "Minecraft Chicken Egg Starts a Domino Chain",
+          en: "Minecraft Chicken Egg Starts a Domino Chain"
         },
         tag: "⚡ Shorts"
       }
