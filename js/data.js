@@ -103,6 +103,23 @@ window.PORTFOLIO = {
   // category: "robotics" | "tool" | "game" | "mod"
   projects: [
     {
+      name: "Build Hunt",
+      icon: "🏗️",
+      image: "assets/buildhunt.png",
+      category: "game",
+      launchingSoon: true,
+      color: "#ffaa00",
+      desc: {
+        tr: "İşçilerle devasa pixel art yapılarını yıkıp renkli blokları numaralı kamyonlara yüklediğiniz, 130+ eserlik sanat galerisi ve sıfır GC nesne havuzlama mimarisiyle geliştirilen mobil bulmaca oyunu. 6 bölümlük demosu tarayıcıda oynanabilir.",
+        en: "A mobile puzzle game where you manage demolition logistics while workers dismantle giant pixel art structures and load colored blocks into matching trucks across 130+ gallery levels. A 6-level demo is playable right in the browser."
+      },
+      tags: ["Unity 6", "C#", "Pixel Art", "Puzzle", "Mobile", "Casual"],
+      links: {
+        play: "games/build-hunt/",
+        github: "https://github.com/emiukob/Build_Hunt"
+      }
+    },
+    {
       name: "Adaptive Formation Control · Swarm Robots",
       icon: "🤖",
       image: "assets/ieee_adaptive_formation.png",
@@ -135,22 +152,6 @@ window.PORTFOLIO = {
       links: {
         youtube: "https://youtu.be/MgqVK3rbWuk",
         ieee: "https://ieeexplore.ieee.org/document/11537199"
-      }
-    },
-    {
-      name: "Build Hunt",
-      icon: "🏗️",
-      image: "assets/buildhunt.png",
-      category: "game",
-      launchingSoon: true,
-      color: "#ffaa00",
-      desc: {
-        tr: "İşçilerle devasa pixel art yapılarını yıkıp renkli blokları numaralı kamyonlara yüklediğiniz, 130+ eserlik sanat galerisi ve sıfır GC nesne havuzlama mimarisiyle geliştirilen mobil bulmaca oyunu.",
-        en: "A mobile puzzle game where you manage demolition logistics while workers dismantle giant pixel art structures and load colored blocks into matching trucks across 130+ gallery levels."
-      },
-      tags: ["Unity 6", "C#", "Pixel Art", "Puzzle", "Mobile", "Casual"],
-      links: {
-        github: "https://github.com/emiukob/Build_Hunt"
       }
     },
     {

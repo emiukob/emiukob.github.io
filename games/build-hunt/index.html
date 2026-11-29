@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1a140c">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+    <title>Build Hunt · Demo</title>
+    <meta name="description" content="Build Hunt – playable browser demo (6 levels) by Emir Bekar (Emiukob).">
+    <style>
+      /* Çerçevesiz tam sayfa: Unity alt barı / tam ekran düğmesi yok */
+      html, body { margin: 0; height: 100%; background: #1a140c; overflow: hidden; touch-action: none; }
+      #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+      /* Masaüstü: dikey 9:16 alan, ekran yüksekliğine sığar */
+      #unity-canvas { display: block; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; background: #f2d9b0; outline: none; }
+      @media (max-aspect-ratio: 9/16) { #unity-canvas { width: 100%; height: auto; } }
+      /* Telefon (dikey): tüm ekranı kapla, oyun kendi kamerasıyla uyum sağlar */
+      @media (pointer: coarse) and (orientation: portrait) { #unity-canvas { width: 100%; height: 100%; aspect-ratio: auto; } }
+
+      #unity-loading-bar { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center;
+                           font: 700 14px/1.4 "Segoe UI", system-ui, sans-serif; color: #ffd23f; letter-spacing: 2px; }
+      #unity-progress { width: min(240px, 60vw); height: 16px; margin: 12px auto 0; padding: 3px; background: #2e261e;
+                        box-shadow: 0 0 0 3px #1b1208, 0 0 0 5px #ffd23f; }
+      #unity-progress i { display: block; height: 100%; width: 0; background: #34c566; transition: width .2s steps(8); }
+
+      #back { position: fixed; top: 14px; left: 16px; z-index: 2; color: #e8dcc6; text-decoration: none;
+              font: 600 14px "Segoe UI", system-ui, sans-serif; opacity: .75; }
+      #back:hover { opacity: 1; text-decoration: underline; }
+      /* Dar ekranda (oyun alanının yanında boşluk yoksa) geri bağlantısı gizli: oyunun üst çubuğuna binmesin */
+      @media (max-aspect-ratio: 4/5) { #back { display: none; } }
+    </style>
+  </head>
+  <body>
+    <a id="back" href="../../#atolye">← Portfolio</a>
+    <div id="wrap"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+    <div id="unity-loading-bar">BUILD HUNT<div id="unity-progress"><i id="unity-progress-fill"></i></div></div>
+    <script src="Build/WebGLDemo.loader.js"></script>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var bar = document.querySelector("#unity-loading-bar");
+      var fill = document.querySelector("#unity-progress-fill");
+      createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl: "Build/WebGLDemo.data.unityweb",
+        frameworkUrl: "Build/WebGLDemo.framework.js.unityweb",
+        codeUrl: "Build/WebGLDemo.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "BuildHunt",
+        productName: "Build Hunt",
+        productVersion: "1.0.2",
+      }, function (progress) {
+        fill.style.width = Math.round(progress * 100) + "%";
+      }).then(function () {
+        bar.style.display = "none";
+        canvas.focus();
+      }).catch(function (message) {
+        bar.textContent = "The demo could not start: " + message;
+      });
+    </script>
+  </body>
+</html>
