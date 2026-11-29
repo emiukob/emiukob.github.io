@@ -11,9 +11,9 @@
       /* Çerçevesiz tam sayfa: Unity alt barı / tam ekran düğmesi yok */
       html, body { margin: 0; height: 100%; background: #1a140c; overflow: hidden; touch-action: none; }
       #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
-      /* Masaüstü: dikey 9:16 alan, ekran yüksekliğine sığar */
-      #unity-canvas { display: block; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; background: #f2d9b0; outline: none; }
-      @media (max-aspect-ratio: 9/16) { #unity-canvas { width: 100%; height: auto; } }
+      /* Masaüstü: telefon oranında dikey alan (9:17.5), ekran yüksekliğine sığar; üst çubuğa yer kalır */
+      #unity-canvas { display: block; height: 100%; aspect-ratio: 9 / 17.5; max-width: 100%; background: #f2d9b0; outline: none; }
+      @media (max-aspect-ratio: 9/17.5) { #unity-canvas { width: 100%; height: auto; } }
       /* Telefon (dikey): tüm ekranı kapla, oyun kendi kamerasıyla uyum sağlar */
       @media (pointer: coarse) and (orientation: portrait) { #unity-canvas { width: 100%; height: 100%; aspect-ratio: auto; } }
 
