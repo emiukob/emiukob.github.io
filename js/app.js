@@ -518,7 +518,7 @@
       youtube: { label: "Video", cls: "pbtn--youtube", icon: ICONS.youtube },
       curseforge: { label: "CurseForge", cls: "pbtn--curseforge", icon: ICONS.curseforge },
       demo: { label: "Demo", cls: "pbtn--demo", icon: "🎮" },
-      play: { label: "Play", cls: "pbtn--play", icon: ICONS.play },
+      play: { label: t("playBtn"), cls: "pbtn--play", icon: ICONS.play },
       ieee: { label: "IEEE Xplore ↗", cls: "pbtn--ieee", icon: ICONS.ieee }
     };
     const meta = BTN_META[type] || { label: type, cls: "", icon: "" };
