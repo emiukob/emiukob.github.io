@@ -6,7 +6,9 @@
     <meta name="theme-color" content="#1a140c">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
     <title>Build Hunt · Demo</title>
-    <meta name="description" content="Build Hunt – playable browser demo (6 levels) by Emir Bekar (Emiukob).">
+    <meta name="description" content="Build Hunt – playable browser demo (5 levels) by Emir Bekar (Emiukob).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
     <style>
       /* Çerçevesiz tam sayfa: Unity alt barı / tam ekran düğmesi yok */
       html, body { margin: 0; height: 100%; background: #1a140c; overflow: hidden; touch-action: none; }
@@ -17,11 +19,21 @@
       /* Telefon (dikey): tüm ekranı kapla, oyun kendi kamerasıyla uyum sağlar */
       @media (pointer: coarse) and (orientation: portrait) { #unity-canvas { width: 100%; height: 100%; aspect-ratio: auto; } }
 
-      #unity-loading-bar { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center;
-                           font: 700 14px/1.4 "Segoe UI", system-ui, sans-serif; color: #ffd23f; letter-spacing: 2px; }
-      #unity-progress { width: min(240px, 60vw); height: 16px; margin: 12px auto 0; padding: 3px; background: #2e261e;
-                        box-shadow: 0 0 0 3px #1b1208, 0 0 0 5px #ffd23f; }
+      /* Yükleme ekranı: oyun tahtası zemini + her harfi renkli oyun bloğu olan logo (varyant B) */
+      #unity-canvas.loading { background:
+          repeating-linear-gradient(0deg, rgba(120,80,30,.10) 0 2px, transparent 2px 22px),
+          repeating-linear-gradient(90deg, rgba(120,80,30,.10) 0 2px, transparent 2px 22px),
+          #f2d9b0; }
+      #unity-loading-bar { position: fixed; left: 50%; top: 34%; transform: translate(-50%, -50%); text-align: center; }
+      #bh-logo { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; width: 230px; margin: 0 auto; }
+      #bh-logo span { width: 36px; height: 40px; display: grid; place-items: center; border-radius: 6px;
+                      font: 26px "Lilita One", "Segoe UI", system-ui, sans-serif; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35);
+                      box-shadow: inset 0 -6px 0 rgba(0,0,0,.25), inset 0 3px 0 rgba(255,255,255,.35), 0 0 0 2px #383d47; }
+      #bh-logo .gap { width: 100%; height: 0; box-shadow: none; }
+      #unity-progress { width: min(240px, 60vw); height: 16px; margin: 20px auto 0; padding: 3px; background: #d9bd8d;
+                        box-shadow: 0 0 0 3px #a8834e, 0 0 0 5px #383d47; }
       #unity-progress i { display: block; height: 100%; width: 0; background: #34c566; transition: width .2s steps(8); }
+      #unity-loading-bar.error { font: 700 14px/1.4 "Segoe UI", system-ui, sans-serif; color: #b5470f; }
 
       #back { position: fixed; top: 14px; left: 16px; z-index: 2; color: #e8dcc6; text-decoration: none;
               font: 600 14px "Segoe UI", system-ui, sans-serif; opacity: .75; }
@@ -32,8 +44,15 @@
   </head>
   <body>
     <a id="back" href="../../#atolye">← Portfolio</a>
-    <div id="wrap"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
-    <div id="unity-loading-bar">BUILD HUNT<div id="unity-progress"><i id="unity-progress-fill"></i></div></div>
+    <div id="wrap"><canvas id="unity-canvas" class="loading" tabindex="-1"></canvas></div>
+    <div id="unity-loading-bar">
+      <div id="bh-logo" role="img" aria-label="Build Hunt">
+        <span style="background:#e83d3d">B</span><span style="background:#4085f2">U</span><span style="background:#facc2e">I</span><span style="background:#3dc75c">L</span><span style="background:#f58029">D</span>
+        <span class="gap"></span>
+        <span style="background:#ad52e0">H</span><span style="background:#52c2eb">U</span><span style="background:#e83d3d">N</span><span style="background:#facc2e">T</span>
+      </div>
+      <div id="unity-progress"><i id="unity-progress-fill"></i></div>
+    </div>
     <script src="Build/WebGLDemo.loader.js"></script>
     <script>
       var canvas = document.querySelector("#unity-canvas");
@@ -52,8 +71,10 @@
         fill.style.width = Math.round(progress * 100) + "%";
       }).then(function () {
         bar.style.display = "none";
+        canvas.classList.remove("loading");
         canvas.focus();
       }).catch(function (message) {
+        bar.className = "error";
         bar.textContent = "The demo could not start: " + message;
       });
     </script>
