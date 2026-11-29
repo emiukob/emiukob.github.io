@@ -1,0 +1,200 @@
+/* =========================================================
+   GEÇİCİ MOBİL DENEME — geri almak için bu dosyayı sil ve
+   index.html'deki "mobile-test.css" satırını kaldır.
+   ========================================================= */
+@media (max-width: 768px) and (orientation: portrait) {
+  /* 1) Ada tamamen görünsün: harita ekranın ~%139'u genişliğinde,
+        yalnızca boş deniz kenarları kırpılır */
+  .screen {
+    aspect-ratio: auto;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .map {
+    position: relative;
+    left: auto; top: auto;
+    transform: none;
+    width: 139%;
+    height: auto;
+    margin-left: -19.5%;
+    flex: none;
+  }
+
+  /* 2) Saat ve durum yazısı bulutların üstünde okunsun */
+  .screen__status span {
+    background: rgba(7, 12, 24, .72);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  /* 3) Üst düğmeler parmakla rahat basılsın */
+  .frame__controls { gap: 8px; }
+  .ctrl { min-width: 44px; height: 40px; font-size: 16px; }
+
+  /* 4) Haritanın altındaki boşluğa büyük bölüm düğmeleri (tek dokunuş) */
+  .mobile-menu {
+    display: none !important; /* kullanıcı istedi: telefonda binalara dokunarak girilir */
+    padding: 10px 8px 12px;
+    background: var(--screen);
+    border-top: 2px solid #1c2a44;
+  }
+  .mobile-menu__hello {
+    display: none;
+    margin: 0 0 8px;
+    font-family: var(--font-term);
+    font-size: 18px;
+    color: var(--amber);
+    text-align: center;
+  }
+  .mobile-menu__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mbtn {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 12px;
+    align-items: center;
+    gap: 8px;
+    min-height: 64px;
+    padding: 8px;
+    text-align: left;
+    color: var(--text);
+    background: var(--screen-2);
+    border: 2px solid var(--c, var(--cyan));
+    border-radius: 4px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .45);
+    font: inherit;
+    cursor: pointer;
+  }
+  .mbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .45); }
+  .mbtn__icon {
+    width: 40px; height: 40px;
+    border-radius: 3px;
+    background-image: url("../assets/map.jpg");
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, .5);
+  }
+  .mbtn__title {
+    display: block;
+    font-family: var(--font-pixel);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--c, var(--amber));
+  }
+  .mbtn__sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.2;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mbtn__arrow { font-size: 10px; color: var(--c, var(--cyan)); }
+}
+
+/* 6) Telefonda haritadaki "GİR ↵" rozetleri gizli (alttaki düğmeler var) */
+@media (max-width: 768px) {
+  .hotspot__badge { display: none !important; }
+}
+
+/* 7) Güneş/ay düğmesinde otomatik mod rozeti (mobilde "Otomatik" yazısı gizli) */
+@media (max-width: 768px) {
+  #btn-time { position: relative; }
+  #btn-time[aria-label$="Otomatik"]::after,
+  #btn-time[aria-label$="Auto"]::after {
+    position: absolute; left: 3px; bottom: 3px;
+    padding: 2px 3px;
+    font: 700 9px/1 var(--font-pixel);
+    letter-spacing: .5px;
+    color: #07131c;
+    background: var(--green);
+    box-shadow: 0 0 0 2px #120e09;
+    pointer-events: none;
+  }
+  #btn-time[aria-label$="Otomatik"] #time-icon,
+  #btn-time[aria-label$="Auto"] #time-icon { transform: translate(5px, -5px); font-size: 14px; }
+  #btn-time[aria-label$="Otomatik"]::after { content: "OTO"; }
+  #btn-time[aria-label$="Auto"]::after { content: "AUTO"; }
+}
+
+/* 8) "?" rehberi telefonda ekranın ortasında (mobile-test.js kutuyu body'ye taşır) */
+@media (max-width: 768px) {
+  body > .guide {
+    position: fixed;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%);
+    width: min(88vw, 360px);
+    z-index: 60;
+    box-shadow: 0 0 0 3px #1c1409, 6px 8px 0 3px rgba(0,0,0,.45), 0 0 0 100vmax rgba(5, 8, 15, .45);
+    animation: guidePopMobile .3s var(--ease-pop);
+  }
+  body > .guide::after { display: none; }
+  body > .guide .guide__tr { font-size: 16px; }
+  body > .guide .guide__en { font-size: 13px; }
+  body > .guide .pbtn { font-size: 14px; padding: 8px 12px; }
+  @keyframes guidePopMobile { from { transform: translate(-50%, -50%) scale(.7); opacity: 0; } }
+}
+
+/* 9) İpucu balonu ve sosyal ikon şeridi (mobile-test.js ekler) */
+.tap-hint, .social-strip { display: none; }
+@media (max-width: 768px) {
+  .tap-hint {
+    display: block;
+    position: absolute; left: 50%; bottom: 4%;
+    transform: translateX(-50%);
+    z-index: 6;
+    padding: 5px 10px;
+    font: 700 13px/1 var(--font-pixel);
+    color: #1c1409;
+    background: #fffdf5;
+    box-shadow: 0 0 0 2px #1c1409, 3px 4px 0 2px rgba(0,0,0,.4);
+    white-space: nowrap;
+    pointer-events: none;
+    animation: tapHintBob 1.6s steps(2) infinite;
+    transition: opacity .3s;
+  }
+  .tap-hint.is-gone { opacity: 0; }
+  .tap-hint__en { display: none; }
+  html[lang="en"] .tap-hint__tr { display: none; }
+  html[lang="en"] .tap-hint__en { display: inline; }
+  @keyframes tapHintBob { 50% { transform: translate(-50%, -3px); } }
+
+  .social-strip {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 6px 4px;
+  }
+  .social-strip__btn {
+    display: grid; place-items: center;
+    width: 48px; height: 44px;
+    background: var(--brand);
+    box-shadow: 0 0 0 2px #120e09, inset 0 -4px 0 rgba(0,0,0,.28), inset 0 3px 0 rgba(255,255,255,.22);
+  }
+  .social-strip__btn:active { transform: translateY(2px); }
+  .social-strip__btn img {
+    width: 22px; height: 22px;
+    filter: brightness(0) invert(1);
+    image-rendering: pixelated;
+  }
+  .social-strip__btn img.is-raw { filter: none; width: 26px; height: 26px; }
+}
+
+/* 5) Bölge paneli ekranın tepesinden başlasın (üstte boşluk kalmasın) */
+@media (max-width: 768px) {
+  .panel {
+    top: 0;
+    height: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+}
