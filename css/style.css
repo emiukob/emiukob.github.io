@@ -93,11 +93,11 @@ a { color: var(--cyan); }
 .pbtn--youtube:hover { background: #ef4444; }
 
 .pbtn--curseforge {
-  background: #ea580c;
+  background: #c2410c; /* #ea580c beyaz yazıyla yetersiz kontrasttı (3.6) */
   color: #ffffff !important;
   box-shadow: 0 -2px 0 0 rgba(0,0,0,.4) inset, 0 0 0 2px #040d1a, 0 3px 0 2px #040d1a;
 }
-.pbtn--curseforge:hover { background: #f97316; }
+.pbtn--curseforge:hover { background: #ea580c; }
 
 .pbtn--ieee {
   background: #00629b;
@@ -335,7 +335,8 @@ a { color: var(--cyan); }
 .hotspot:hover .hotspot__hl,
 .hotspot:focus-visible .hotspot__hl,
 .hotspot.is-active .hotspot__hl { opacity: 1; transform: scale(1.04); }
-.hotspot:focus-visible { outline: none; }
+/* Klavyeyle gezenler hangi binada olduğunu net görsün (fareyle tıklamada görünmez) */
+.hotspot:focus-visible { outline: 3px dashed var(--amber); outline-offset: -3px; border-radius: 6px; }
 
 .hotspot__label {
   position: absolute; left: 50%; top: 100%;
@@ -634,7 +635,7 @@ a { color: var(--cyan); }
     box-shadow: 0 0 0 1.5px rgba(0, 255, 136, 0.9), 0 0 12px rgba(0, 255, 136, 0.45);
   }
 }
-.card__links { display: inline-flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.card__links { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; flex-shrink: 1; min-width: 0; max-width: 100%; }
 
 /* Filtre çipleri */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -850,6 +851,17 @@ a { color: var(--cyan); }
   @keyframes slideUp { from { transform: translateY(100%); } }
   .card { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding: 10px; }
   .card__thumb { width: 70px; height: 70px; font-size: 28px; }
+
+  /* Dar ekranda panel başlığı ve düğmeler taşmasın */
+  .panel__head { gap: 10px; padding: 12px 14px; }
+  .panel__head > div { min-width: 0; }
+  .panel__icon { width: 56px; height: 56px; }
+  .panel__title { font-size: 24px; letter-spacing: 1px; overflow-wrap: anywhere; }
+  .panel__sub { font-size: 18px; }
+  .panel__body { padding: 16px 14px 60px; }
+  .card__links .pbtn--sm { padding: 6px 10px; font-size: 13.5px; }
+  /* Parmakla rahat basılsın */
+  .chip, .card__links .pbtn--sm { min-height: 38px; }
   .skill { grid-template-columns: 110px 1fr 36px; font-size: 14px; }
   .formats { grid-template-columns: 1fr; }
   .frame__bottom { display: none; }
@@ -859,8 +871,16 @@ a { color: var(--cyan); }
 @media (max-width: 1000px) and (orientation: landscape) and (max-height: 500px) {
   .stage { padding: 4px; min-height: 100vh; }
   .frame { width: 100%; padding: 4px; }
-  .screen { aspect-ratio: 1376 / 768; }
+  /* Harita ekran yüksekliğine sığsın: üst düğmeler ekran dışına taşmasın, alt binalar kesilmesin */
+  .screen {
+    aspect-ratio: 1376 / 768;
+    max-height: none;
+    width: min(100%, calc((100vh - 52px) * 1376 / 768));
+    width: min(100%, calc((100dvh - 52px) * 1376 / 768));
+    margin-inline: auto;
+  }
   .map { position: relative; left: auto; top: auto; transform: none; width: 100%; height: auto; }
+  .social-strip { display: none !important; }
 }
 
 /* Mobilde gece modunda menü renkleri */

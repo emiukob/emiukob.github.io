@@ -298,7 +298,8 @@
 
       // Pentatonik skala basamakları (C5 -> E6)
       const scale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
-      const noteIdx = Math.min(scale.length - 1, Math.floor(progress * scale.length));
+      const p = Math.min(1, Math.max(0, Number(progress) || 0));
+      const noteIdx = Math.min(scale.length - 1, Math.floor(p * scale.length));
       const freq = scale[noteIdx];
 
       osc.type = "square";

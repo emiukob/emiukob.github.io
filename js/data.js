@@ -318,7 +318,10 @@ window.PORTFOLIO = {
         tr: "İHA 0/1 Sportif / Amatör Pilot Lisansı",
         en: "UAV 0/1 Sport / Amateur Pilot License"
       },
-      issuer: "SHGM / Sivil Havacılık Genel Müdürlüğü",
+      issuer: {
+        tr: "SHGM / Sivil Havacılık Genel Müdürlüğü",
+        en: "SHGM / Turkish Directorate General of Civil Aviation"
+      },
       logo: "assets/1631341069264.jfif",
       color: "#0066b3",
       tag: "Aviation / UAV"

@@ -254,12 +254,16 @@
   }
 
   function startLightingLoop() {
+    let cleared = false;
     function loop(time) {
       const phase = map ? map.dataset.phase : "day";
       if (phase === "night") {
         renderLighting(time);
-      } else if (lctx) {
+        cleared = false;
+      } else if (lctx && !cleared) {
+        // Gündüz: tuvali bir kez temizle, sonra her karede boşuna yeniden çizdirme (pil dostu)
         lctx.clearRect(0, 0, LW, LH);
+        cleared = true;
       }
       requestAnimationFrame(loop);
     }
@@ -457,13 +461,14 @@
     renderGuide();
   }
   function renderGuide() {
-    const trSteps = STR.tr.guide;
-    const enSteps = STR.en.guide;
-    $("#guide-tr").textContent = trSteps[guideStep] || "";
-    $("#guide-en").textContent = enSteps[guideStep] || "";
-    const last = guideStep === trSteps.length - 1;
-    $("#guide-next").textContent = last ? "Tamam / Done! ↵" : "İleri / Next ▶";
-    $("#guide-skip").textContent = "Geç / Skip";
+    // Seçili dil büyük ve önde, diğer dil altta küçük
+    const en = state.lang === "en";
+    const main = STR[state.lang].guide, other = STR[en ? "tr" : "en"].guide;
+    $("#guide-tr").textContent = main[guideStep] || "";
+    $("#guide-en").textContent = other[guideStep] || "";
+    const last = guideStep === main.length - 1;
+    $("#guide-next").textContent = last ? (en ? "Done! / Tamam ↵" : "Tamam / Done! ↵") : (en ? "Next / İleri ▶" : "İleri / Next ▶");
+    $("#guide-skip").textContent = en ? "Skip / Geç" : "Geç / Skip";
     $("#guide-skip").hidden = last;
     map.classList.toggle("is-guiding", guideStep === 1);
   }
@@ -591,10 +596,10 @@
           </div>
           <div>
             <h4 class="card__title">${esc(L(c.title))}</h4>
-            <p class="card__desc" style="color:var(--amber) !important;font-family:var(--font-term);font-size:18px;letter-spacing:.5px">${esc(c.issuer)}</p>
+            <p class="card__desc" style="color:var(--amber) !important;font-family:var(--font-term);font-size:18px;letter-spacing:.5px">${esc(L(c.issuer))}</p>
             <div class="card__meta">
               <div class="card__tags">
-                <span class="tag">${esc(c.tag)}</span>
+                <span class="tag" style="color:color-mix(in srgb, var(--c) 35%, #fff)">${esc(c.tag)}</span>
               </div>
             </div>
           </div>
@@ -694,7 +699,8 @@
         const t0 = performance.now(), dur = 3300;
         let lastVal = 0, lastTickT = 0, playedDing = false;
         const tick = now => {
-          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3.8);
+          // rAF zaman damgası t0'dan önce olabilir: k'yı 0..1 aralığında tut (yoksa sayaç eksiye düşüp donuyordu)
+          const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3.8);
           const curVal = Math.round(target * e);
           el.textContent = fmt(curVal) + (k === 1 ? suffix : "");
 
