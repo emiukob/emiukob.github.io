@@ -110,8 +110,8 @@ window.PORTFOLIO = {
       launchingSoon: true,
       color: "#ffaa00",
       desc: {
-        tr: "İşçilerle devasa pixel art yapılarını yıkıp renkli blokları numaralı kamyonlara yüklediğiniz, 130+ eserlik sanat galerisi ve sıfır GC nesne havuzlama mimarisiyle geliştirilen mobil bulmaca oyunu. 6 bölümlük demosu tarayıcıda oynanabilir.",
-        en: "A mobile puzzle game where you manage demolition logistics while workers dismantle giant pixel art structures and load colored blocks into matching trucks across 130+ gallery levels. A 6-level demo is playable right in the browser."
+        tr: "İşçilerle devasa pixel art yapılarını yıkıp renkli blokları numaralı kamyonlara yüklediğiniz, 130+ eserlik sanat galerisi ve sıfır GC nesne havuzlama mimarisiyle geliştirilen mobil bulmaca oyunu. 5 bölümlük demosu tarayıcıda oynanabilir.",
+        en: "A mobile puzzle game where you manage demolition logistics while workers dismantle giant pixel art structures and load colored blocks into matching trucks across 130+ gallery levels. A 5-level demo is playable right in the browser."
       },
       tags: ["Unity 6", "C#", "Pixel Art", "Puzzle", "Mobile", "Casual"],
       links: {
