@@ -110,10 +110,10 @@ window.PORTFOLIO = {
       launchingSoon: true,
       color: "#ffaa00",
       desc: {
-        tr: "İşçilerle devasa pixel art yapılarını yıkıp renkli blokları numaralı kamyonlara yüklediğiniz, 130+ eserlik sanat galerisi ve sıfır GC nesne havuzlama mimarisiyle geliştirilen mobil bulmaca oyunu. 5 bölümlük demosu tarayıcıda oynanabilir.",
-        en: "A mobile puzzle game where you manage demolition logistics while workers dismantle giant pixel art structures and load colored blocks into matching trucks across 130+ gallery levels. A 5-level demo is playable right in the browser."
+        tr: "Bölümlerini yapay zekâ hattıyla ürettiğim mobil pixel art bulmaca oyunu. Bir LLM ajanı bölümleri çiziyor ve beam search her bölümün çözülebilir olduğunu garanti ediyor. PyTorch'la eğittiğim PPO ajanı her bölümü yaklaşık 1 saniyede 300 kez oynayıp zorluğunu ölçüyor; 67 bölüm bu ölçümle kolay, orta, zor ve boss eğrisine oturtuldu. Ajanın çizimleriyle eğittiğim Stable Diffusion LoRA'sı çevrimdışı yeni bölüm taslakları üretiyor. 5 bölümlük demo tarayıcıda oynanabilir.",
+        en: "A mobile pixel art puzzle game whose levels come from an AI pipeline. An LLM agent draws each level and beam search guarantees it is solvable. A PPO agent I trained in PyTorch plays every level 300 times in about a second to measure its difficulty, which balanced 67 levels into an easy, medium, hard and boss curve. A Stable Diffusion LoRA trained on the agent's drawings drafts new levels offline. A 5-level demo is playable in the browser."
       },
-      tags: ["Unity 6", "C#", "Pixel Art", "Puzzle", "Mobile", "Casual"],
+      tags: ["Unity 6", "C#", "PyTorch", "PPO", "LLM Agent", "Stable Diffusion", "LoRA", "Beam Search"],
       links: {
         play: "games/build-hunt/",
         github: "https://github.com/emiukob/Build_Hunt"
